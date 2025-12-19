@@ -1,0 +1,51 @@
+CREATE TABLE "Client"(
+	"id" BIGSERIAL PRIMARY KEY,
+	full_name TEXT,
+	email TEXT,
+	phone TEXT
+);
+
+CREATE TABLE "Employee"(
+	"id" BIGSERIAL PRIMARY KEY,
+	full_name TEXT,
+	status TEXT
+);
+
+CREATE TABLE "Store"(
+	"id" SERIAL PRIMARY KEY,
+	"name" TEXT,
+	"address" TEXT,
+	capacity SMALLINT,
+	shelves_number SMALLINT
+);
+
+CREATE TABLE "Item"(
+	"id" BIGSERIAL PRIMARY KEY,
+	model TEXT,
+	category TEXT,
+	producer TEXT,
+	"size" SMALLINT,
+	color TEXT,
+	price FLOAT
+);
+
+CREATE TABLE "Order"(
+	"id" BIGSERIAL PRIMARY KEY,
+	"date" DATE,
+	client_id BIGINT REFERENCES "Client"("id"),
+	employee_id BIGINT REFERENCES "Employee"("id"),
+	store_id INT REFERENCES "Store"("id")
+);
+
+CREATE TABLE "Order_Item"(
+	order_id BIGINT REFERENCES "Order"("id"),
+	item_id BIGINT REFERENCES "Item"("id"),
+	amount SMALLINT
+);
+
+--command " "\\copy public.\"Client\" (id, full_name, email, phone) FROM 'F:/DEMO_E~1/CLIENT~1.CSV' DELIMITER ',' CSV HEADER ENCODING 'UTF8' QUOTE '\"' ESCAPE '''';""
+--command " "\\copy public.\"Employee\" (id, full_name, status) FROM 'F:/DEMO_E~1/EMPLOY~1.CSV' DELIMITER ',' CSV HEADER ENCODING 'UTF8' QUOTE '\"' ESCAPE '''';""
+--command " "\\copy public.\"Item\" (id, model, category, producer, size, color, price) FROM 'F:/DEMO_E~1/ITEM_I~1.CSV' DELIMITER ',' CSV HEADER ENCODING 'UTF8' QUOTE '\"' ESCAPE '''';""
+--command " "\\copy public.\"Store\" (id, name, address, capacity, shelves_number) FROM 'F:/DEMO_E~1/STORE_~1.CSV' DELIMITER ',' CSV HEADER ENCODING 'UTF8' QUOTE '\"' ESCAPE '''';""
+--command " "\\copy public.\"Order\" (id, date, client_id, employee_id, store_id) FROM 'F:/DEMO_E~1/ORDER_~1.CSV' DELIMITER ',' CSV HEADER ENCODING 'UTF8' QUOTE '\"' ESCAPE '''';""
+--command " "\\copy public.\"Order_Item\" (order_id, item_id, amount) FROM 'F:/DEMO_E~1/ORDER_~2.CSV' DELIMITER ',' CSV HEADER ENCODING 'UTF8' QUOTE '\"' ESCAPE '''';""
